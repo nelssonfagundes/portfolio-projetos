@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Corporation BR</title>
+<meta name="description" content="Agência de marketing digital e automação com IA em Goiânia: tráfego pago, automação de WhatsApp com IA, CRM, sistema financeiro, dashboard, sites e curso de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: agência de tecnologia confiante — precisa, premium, sem exagero.
+   IDEA: a sala de máquinas de vendas — um painel vivo onde o lead entra, a IA conversa e o resultado aparece.
+   PICTURE: console holográfico no herói: conversa de WhatsApp, funil e números subindo, sobre uma malha de circuitos dourados.
+   COLOUR/TYPE: azul-marinho profundo #071426 / #0f2a4a, dourado #c9a24a como único acento, branco gelo. Sora para títulos, Inter no texto.
+   LAYOUT: herói em tela cheia escura, faixa de números, serviços em grade, como funciona em linha do tempo, curso em destaque, cases, contato, rodapé. */
+:root{--navy:#071426;--navy2:#0f2a4a;--navy3:#14365e;--gold:#c9a24a;--gold2:#e6c578;--ice:#eef3f9;--mut:#9fb1c8;--line:rgba(201,162,74,.22);--glass:rgba(15,42,74,.55);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--navy);color:var(--ice);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}h3{font-size:19px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);position:relative}
+.gold{color:var(--gold2)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:36em}
+header{position:sticky;top:0;z-index:20;background:rgba(7,20,38,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px Sora,sans-serif;text-decoration:none}
+.logo svg{flex:none}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mut);transition:color .2s}.nav nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,162,74,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,162,74,.35)}
+.btn.ghost{background:transparent;color:var(--ice);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+/* herói */
+.hero{min-height:calc(100vh - 66px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(1000px 600px at 80% 20%,rgba(20,54,94,.9),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(201,162,74,.10),transparent 70%),var(--navy)}
+.circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.circuit .p{stroke:var(--gold);stroke-width:1;fill:none;stroke-dasharray:6 14;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-200}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1;width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--gold2);background:rgba(201,162,74,.06);margin-bottom:18px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* console */
+.console{background:linear-gradient(160deg,rgba(20,54,94,.75),rgba(7,20,38,.85));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ctop{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.ctop span{width:10px;height:10px;border-radius:50%;background:#2a4466}.ctop b{margin-left:auto;color:var(--gold2);font-weight:500}
+.panel{background:rgba(7,20,38,.7);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px}
+.panel h4{margin:0 0 10px;font:600 13px Inter,sans-serif;color:var(--mut)}
+.msg{padding:8px 11px;border-radius:12px;font-size:14px;margin-bottom:8px;max-width:92%;opacity:0;transform:translateY(6px);animation:pop .5s forwards}
+.in{background:#1b3556}.out{background:linear-gradient(135deg,#1f6b4a,#178a5b);margin-left:auto}
+.msg:nth-child(2){animation-delay:.4s}.msg:nth-child(3){animation-delay:1.4s}.msg:nth-child(4){animation-delay:2.4s}.msg:nth-child(5){animation-delay:3.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+.stage{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,.03);border-left:3px solid #2a4466}
+.stage.on{border-left-color:var(--gold);background:rgba(201,162,74,.08)}
+.stage small{color:var(--mut)}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:rgba(7,20,38,.7);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px}
+.kpi b{display:block;font:600 clamp(18px,2.2vw,24px) Sora,sans-serif;color:var(--gold2);white-space:nowrap}.kpi span{font-size:12px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:42px;margin-top:8px}.bars i{flex:1;background:linear-gradient(var(--gold2),var(--gold));border-radius:3px 3px 0 0;transform-origin:bottom;animation:grow 1.4s ease-out both}
+@keyframes grow{from{transform:scaleY(.1)}}
+.note{font-size:12px;color:var(--mut);grid-column:1/-1;margin:0}
+/* faixa */
+.strip{border-block:1px solid var(--line);background:var(--navy2)}
+.stripg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+.stripg div{display:flex;gap:12px;align-items:center;font-weight:500}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,162,74,.1);border:1px solid var(--line)}
+/* serviços */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
+.card{position:relative;background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;background:radial-gradient(circle,rgba(201,162,74,.16),transparent 70%);transition:opacity .25s;opacity:0}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}.card:hover::after{opacity:1}
+.card p{color:var(--mut);margin:.2em 0 1em}
+.card a{color:var(--gold2);font-weight:600;text-decoration:none}
+.card .ic{margin-bottom:16px}
+.card.hl{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,162,74,.14),var(--glass))}
+.price{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:600;font-size:14px}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:36px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);border:1px solid var(--gold);color:var(--gold2);font:600 14px Sora,sans-serif}
+.step p{color:var(--mut);margin:0}
+/* curso */
+.curso{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;background:linear-gradient(135deg,var(--navy2),var(--navy3));border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,48px)}
+.curso ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.curso li{display:flex;gap:10px;align-items:center}.curso li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gold);flex:none}
+.big{font:700 clamp(40px,6vw,64px) Sora,sans-serif;color:var(--gold2);line-height:1}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.case{background:var(--glass);border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut)}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:32px}
+.pj{background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.pj:hover{transform:translateY(-4px);border-color:var(--line)}
+.mock{position:relative;height:170px;padding:14px;display:flex;flex-direction:column}
+.mock .bar{display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.25);border-radius:8px;padding:6px 8px;font-size:11px;color:rgba(255,255,255,.75)}
+.mock .bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.mock .bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .t{margin-top:auto;font:700 26px Sora,sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.mock .s{font-size:13px;color:rgba(255,255,255,.85)}
+.pj .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj .bd p{color:var(--mut);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+.pj a{margin-top:auto;color:var(--gold2);font-weight:600;text-decoration:none}
+:root{--bc-navy:#050F24;--bc-navy2:#0C2147;--bc-navy3:#12295A;--bc-gold:#c9a24a;--bc-gold-l:#e6c578;--bc-ink:#EAF0FF;--bc-mist:#A9B8D4}
+
+.bc-contato{padding:80px 20px;background:radial-gradient(900px 420px at 85% 0%,rgba(224,172,69,.14),transparent 60%),linear-gradient(180deg,#0B2250 0%,#06132C 55%,#050F24 100%);border-top:2px solid var(--bc-gold)}
+.bc-wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.bc-logo{width:210px;max-width:60%;height:auto;display:block;margin:0 0 20px}
+.bc-kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--bc-gold);margin:0 0 10px}
+.bc-contato h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 14px;font-weight:700}
+.bc-contato h2 span{color:var(--bc-gold)}
+.bc-lead{color:var(--bc-mist);font-size:16px;line-height:1.6;margin:0 0 28px;max-width:46ch}
+.bc-lista{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.bc-item{display:flex;gap:14px;align-items:center;color:var(--bc-ink);text-decoration:none;padding:14px 16px;border:1px solid rgba(224,172,69,.35);border-radius:12px;background:rgba(12,33,71,.7);transition:border-color .2s,background .2s}
+a.bc-item:hover,a.bc-item:focus-visible{border-color:var(--bc-gold);background:var(--bc-navy3);outline:none}
+.bc-ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(224,172,69,.14);color:var(--bc-gold)}
+.bc-ico svg{width:22px;height:22px}
+.bc-item small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bc-mist)}
+.bc-item strong{display:block;font-size:15px;font-weight:600}
+.bc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--bc-gold-l),var(--bc-gold));color:#06132C;font:600 15px Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bc-btn:hover,.bc-btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(224,172,69,.35);outline:none}
+.bc-card{background:linear-gradient(180deg,var(--bc-navy3),var(--bc-navy2));border:1px solid rgba(224,172,69,.5);border-radius:18px;padding:30px}
+.bc-card h3{margin:0 0 6px;font-size:22px;font-weight:700}
+.bc-card p{margin:0 0 22px;color:var(--bc-mist);font-size:14px;line-height:1.55}
+.bc-campo{margin:0 0 14px}
+.bc-campo label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-gold);margin:0 0 6px}
+.bc-campo input,.bc-campo select,.bc-campo textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(169,184,212,.35);background:#06132C;color:var(--bc-ink);font:400 15px Poppins,sans-serif}
+.bc-campo input:focus,.bc-campo select:focus,.bc-campo textarea:focus{outline:2px solid var(--bc-gold);outline-offset:1px}
+.bc-campo textarea{min-height:76px;resize:vertical}
+.bc-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bc-card .bc-btn{width:100%;margin-top:6px}
+.bc-nota{font-size:12px;color:var(--bc-mist);margin:12px 0 0;text-align:center}
+.bc-erro{display:none;color:#FFB4B4;font-size:13px;margin:0 0 10px}
+.bc-rodape{max-width:1080px;margin:56px auto 0;padding-top:22px;border-top:1px solid rgba(169,184,212,.2);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--bc-mist)}
+@media (max-width:820px){.bc-wrap{grid-template-columns:1fr}.bc-contato{padding:56px 18px}.bc-duo{grid-template-columns:1fr}}
+
+/* contato */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:clamp(18px,3vw,28px)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:500;font-size:14px;color:var(--mut)}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(7,20,38,.8);color:var(--ice)}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ice);font-weight:400}.chk input{min-height:auto;width:20px;height:20px;margin-top:2px;accent-color:var(--gold)}
+.hp{position:absolute;left:-9999px}
+.res{padding:12px 14px;border-radius:10px;background:rgba(61,220,132,.12);color:#9ff0c4}.res.err{background:rgba(255,99,99,.12);color:#ffb4b4}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:28px max(5vw,16px)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.msg{opacity:1;transform:none}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.hgrid,.two,.curso{grid-template-columns:1fr}.nav nav{order:3;width:100%;margin:0;overflow-x:auto;gap:8px;padding-bottom:2px;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ice);font-size:14px}.hero{min-height:auto}}
+@media(max-width:600px){.console{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}form{grid-template-columns:1fr}.nav .btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav wrap">
+<a class="logo" href="#inicio"><img src="logo-icone.png" alt="" width="38" height="37" style="display:block">Business Corporation <span class="gold">BR</span></a>
+<nav><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#curso">Curso</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></nav>
+<a class="btn" data-wa href="#">Falar no WhatsApp</a>
+</div></header>
+
+<main id="inicio">
+<section class="band hero">
+<svg class="circuit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g id="c"><path class="p" d="M0 120h220l40 40h180l30-30h260"/><path class="p" d="M0 300h120l60 60h320l40-40h160l50 50h450" style="animation-duration:9s"/><path class="p" d="M1200 520H980l-40-40H700l-30 30H420l-50 50H0" style="animation-duration:7s"/><path class="p" d="M300 800V640l40-40h200l40-40V420" style="animation-duration:8s"/></g>
+<g fill="#c9a24a"><circle cx="260" cy="160" r="3"/><circle cx="470" cy="130" r="3"/><circle cx="500" cy="360" r="3"/><circle cx="700" cy="480" r="3"/><circle cx="540" cy="560" r="3"/><circle cx="950" cy="370" r="3"/></g>
+</svg>
+<div class="wrap hgrid">
+<div>
+<span class="chip"><i></i>IA atendendo agora, 24 horas por dia</span>
+<h1>Seu comercial no <span class="gold">piloto automático</span>, com IA de verdade</h1>
+<p class="lead">Agência de marketing digital e automação com IA em Goiânia. Ligamos tráfego pago, atendimento no WhatsApp, CRM, financeiro e painel de resultados em um único sistema.</p>
+<div class="cta"><a class="btn" data-wa href="#">Quero automatizar meu negócio</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+</div>
+<div class="console" aria-label="Exemplo do sistema funcionando">
+<div class="ctop"><span></span><span></span><span></span>Central Business<b>● ao vivo</b></div>
+<div class="panel"><h4>WhatsApp · secretária IA</h4>
+<div class="msg in">Oi! Perco cliente porque demoro pra responder.</div>
+<div class="msg out">Entendi! Qual é o seu negócio?</div>
+<div class="msg in">Clínica, uns 40 contatos por dia.</div>
+<div class="msg out">Perfeito, te mostro como funciona 👇</div>
+</div>
+<div class="panel"><h4>Funil de vendas</h4>
+<div class="stage">Novo<small>anúncio</small></div>
+<div class="stage on">Em conversa<small>IA qualificando</small></div>
+<div class="stage">Proposta<small>consultor</small></div>
+<div class="stage">Fechado<small>financeiro</small></div>
+</div>
+<div class="kpis">
+<div class="kpi"><span>Leads</span><b>+ hoje</b><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:90%"></i></div></div>
+<div class="kpi"><span>Resposta</span><b>&lt; 10 s</b><div class="bars"><i style="height:30%"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:18%"></i></div></div>
+<div class="kpi"><span>ROI e CAC</span><b>no painel</b><div class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:75%"></i><i style="height:85%"></i></div></div>
+</div>
+<p class="note">Ilustração do sistema. Os números reais aparecem no painel de cada cliente.</p>
+</div>
+</div>
+</section>
+
+<section class="band strip" style="padding-block:28px"><div class="wrap stripg">
+<div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6c578" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Atendimento 24 horas pela IA</div>
+<div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6c578" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>Leads organizados no CRM</div>
+<div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6c578" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>ROI e CAC num painel</div>
+<div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6c578" stroke-width="2"><path d="M3 12l6 6L21 6"/></svg></span>Consultor só no fechamento</div>
+</div></section>
+
+<section class="band" id="servicos"><div class="wrap">
+<h2 class="reveal">Tudo que o seu comercial precisa, <span class="gold">integrado</span></h2>
+<p class="lead reveal">Escolha um serviço ou monte o sistema completo. Tudo conversa entre si.</p>
+<div class="grid" id="lista"></div>
+</div></section>
+
+<section class="band" id="como" style="background:var(--navy2)"><div class="wrap">
+<h2 class="reveal">Como funciona</h2>
+<div class="steps">
+<div class="step reveal"><h3>Diagnóstico</h3><p>Entendemos seu negócio, seus canais e onde as vendas se perdem.</p></div>
+<div class="step reveal"><h3>Implantação</h3><p>Configuramos anúncios, a IA no WhatsApp, o CRM e o painel.</p></div>
+<div class="step reveal"><h3>Operação</h3><p>A IA atende e qualifica. Sua equipe recebe só quem está pronto para fechar.</p></div>
+<div class="step reveal"><h3>Resultado</h3><p>Você acompanha leads, vendas, CAC e ROI todos os dias.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="curso"><div class="wrap curso reveal">
+<div>
+<span class="chip">AL Business School · Professor Marcos Nakamura</span>
+<h2>Formação Profissional em <span class="gold">Marketing Digital, Sites e IA</span></h2>
+<p class="lead">Curso presencial de 30 dias em Goiânia, com projeto prático para fazer em casa e acompanhamento do professor.</p>
+<ul><li>8 aulas presenciais de 2 horas (2 por semana)</li><li>Turmas: segunda e quarta ou terça e quinta</li><li>Horários: 10h–12h, 14h–16h ou 19h–21h</li><li>Marketing, Instagram, tráfego pago, sites e IA</li><li>6 apostilas Premium AL, projeto final e certificado</li><li>Setor Bela Vista, próximo à T63</li></ul>
+</div>
+<div style="text-align:center">
+<p style="color:var(--mut);margin:0">Investimento total</p>
+<p class="big">R$ 1.499</p>
+<p style="color:var(--mut)">30 dias · presencial</p>
+<div style="display:grid;gap:10px;justify-items:center"><a class="btn" id="cursoBtn" href="#">Quero me matricular</a><a class="btn ghost" href="calendario-al-business-school.pdf" target="_blank" rel="noopener">Ver o calendário do curso</a></div>
+</div>
+</div></section>
+
+<section class="band" id="portfolio" style="background:var(--navy2)"><div class="wrap">
+<h2 class="reveal">Portfólio: projetos que <span class="gold">já entregamos</span></h2>
+<p class="lead reveal">Sites, lojas e automações com IA para empresas de diferentes segmentos.</p>
+<div class="pf" id="pfList"></div>
+<div class="cases" id="casesList"></div>
+</div></section>
+
+<section class="bc-contato" id="contato">
+  <div class="bc-wrap">
+
+    <div>
+      <img class="bc-logo" alt="Business Corporation BR" src="logo.png">
+      <p class="bc-kicker">Fale com a gente</p>
+      <h2>Vamos <span>conversar</span> sobre o seu negócio?</h2>
+      <p class="bc-lead">Chame no WhatsApp ou agende uma reunião. Atendemos de Goiânia para todo o Brasil.</p>
+
+      <ul class="bc-lista">
+        <li><a class="bc-item" href="https://wa.me/5562900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Business%20Corporation%20BR." target="_blank" rel="noopener">
+          <span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.6-4A8 8 0 1 1 20 11.5z"/></svg></span>
+          <span><small>WhatsApp</small><strong>(62) 90000-0000</strong></span></a></li>
+        <li><a class="bc-item" href="https://www.instagram.com/businesscorporationbr" target="_blank" rel="noopener">
+          <span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span><small>Instagram da empresa</small><strong>@businesscorporationbr</strong></span></a></li>
+        <li><a class="bc-item" href="https://www.instagram.com/marcosnakamuraoficial" target="_blank" rel="noopener">
+          <span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span><small>Instagram do Marcos Nakamura</small><strong>@marcosnakamuraoficial</strong></span></a></li>
+        <li><div class="bc-item">
+          <span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><small>Endereço</small><strong>Goiânia, Goiás, Brasil</strong></span></div></li>
+      </ul>
+    </div>
+
+    <div class="bc-card" id="agendar">
+      <h3>Agende uma reunião</h3>
+      <p>Escolha o assunto, o dia e o horário. Ao enviar, abrimos o WhatsApp com tudo preenchido para confirmarmos com você.</p>
+      <form id="bc-form" novalidate>
+        <div class="bc-campo"><label for="bc-nome">Seu nome</label><input id="bc-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="bc-campo"><label for="bc-assunto">Assunto</label>
+          <select id="bc-assunto" name="assunto" required>
+            <option value="">Selecione</option>
+            <option>Automação de atendimento com IA</option>
+            <option>Criação de site ou landing page</option>
+            <option>Tráfego pago e redes sociais</option>
+            <option>CRM, financeiro e dashboard</option>
+            <option>Curso de IA / AL Business School</option>
+            <option>Outro assunto</option>
+          </select></div>
+        <div class="bc-duo">
+          <div class="bc-campo"><label for="bc-data">Data</label><input id="bc-data" name="data" type="date" required></div>
+          <div class="bc-campo"><label for="bc-hora">Horário</label><select id="bc-hora" name="hora" required><option value="">Selecione</option></select></div>
+        </div>
+        <div class="bc-campo"><label for="bc-obs">Observações (opcional)</label><textarea id="bc-obs" name="obs"></textarea></div>
+        <p class="bc-erro" id="bc-erro" role="alert">Preencha nome, assunto, data e horário.</p>
+        <button class="bc-btn" type="submit">Agendar pelo WhatsApp</button>
+        <p class="bc-nota">Horário de Brasília. A confirmação é feita pelo WhatsApp.</p>
+      </form>
+    </div>
+
+  </div>
+
+  </section>
+
+</main>
+
+<footer><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
+<span>© <span id="ano"></span> Business Corporation BR · Goiânia (GO)</span>
+<a href="central.html">Área da equipe</a>
+</div></footer>
+
+<a class="wa" data-wa href="#" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+
+<script>
+{
+/* ====== CONFIGURAÇÃO (troque aqui) ====== */
+const WHATSAPP = '5562900000000';
+const SERVICOS = [
+  ['TRAFEGO','Tráfego pago','Gestão de anúncios no Meta Ads (Instagram e Facebook) para captar clientes.','M3 17l6-6 4 4 8-8M15 7h6v6'],
+  ['AUT-WPP','Automação de WhatsApp com IA','Agente de IA que atende, qualifica o lead e registra no CRM, inclusive fora do horário.','M4 5h16v11H8l-4 4zM8 10h.01M12 10h.01M16 10h.01'],
+  ['CRM','CRM','Seus leads organizados em um funil de vendas ligado ao WhatsApp.','M3 5h18l-7 8v6l-4 2v-8z'],
+  ['FIN','Sistema financeiro','Controle de clientes, serviços, entradas e saídas em um só lugar.','M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+  ['DASH','Dashboard','Painel com os resultados dos anúncios e do atendimento, em tempo real.','M4 20V10M10 20V4M16 20v-7M22 20H2'],
+  ['SITE-LP','Site e landing page','Páginas rápidas com formulário e botão de WhatsApp para captar clientes.','M3 4h18v14H3zM3 8h18M8 21h8'],
+  ['CURSO-IA','Curso AL Business School','Formação presencial de 30 dias em marketing digital, sites e inteligência artificial, com certificado.','M12 3l9 5-9 5-9-5zM6 10v5c3 2 9 2 12 0v-5']
+];
+const PORTFOLIO = [
+  ['JMM Medeiros Imóveis','Imobiliária · Goiânia','Site de imóveis de luxo com catálogo e cadastro de clientes, mais automação completa com 5 agentes de IA: secretária no WhatsApp, marketing, CRM, dashboard e financeiro.',['Site','Secretária IA','CRM','Dashboard','Financeiro'],'https://jmmimobiliaria.com.br','#0b1a3a','#b08a3c'],
+  ['BDF Construtora','Construção civil','Atendente de IA no WhatsApp que recebe, atende e qualifica os leads da construtora.',['Agente de IA','WhatsApp','Qualificação de leads'],'','#1d2b38','#4f7a8a'],
+  ['Grazzì Lins · Eyebrows & PMU','Beleza · Connecticut, EUA','Agente de IA em inglês no Instagram, Messenger e WhatsApp, integrado a CRM, dashboard, financeiro e landing page com agendamento.',['Agente de IA','Instagram','CRM','Landing page'],'','#3a1f2b','#b9867a'],
+  ['ELO Construções','Engenharia e construção','Site institucional da construtora, apresentando serviços e projetos.',['Site institucional'],'https://eloconstrucoesengenharia.com.br','#14202c','#c58b3a'],
+  ['Blindado Jeans','Moda · e-commerce','Loja virtual completa, com catálogo de produtos e pagamentos on-line funcionando.',['Loja virtual','Pagamentos on-line'],'https://blindadojeans.com.br','#10233f','#3b6fb6']
+];
+const CASES = []; // ex.: ['Clínica X','Automação de WhatsApp com IA','https://link-do-video']
+/* ======================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa = t => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa('Vim pelo site e quero saber mais sobre os serviços da Business.'); a.target = '_blank'; a.rel = 'noopener'; });
+const cb = document.getElementById('cursoBtn'); cb.href = wa('Vim pelo site e quero saber mais sobre o curso da AL Business School.'); cb.target = '_blank'; cb.rel = 'noopener';
+document.getElementById('lista').innerHTML = SERVICOS.map(s => '<div class="card reveal' + (s[0] === 'AUT-WPP' ? ' hl' : '') + '"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6c578" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + s[3] + '"/></svg></span>' + (s[0] === 'CURSO-IA' ? '<span class="price">R$ 1.499</span>' : '') + '<h3>' + esc(s[1]) + '</h3><p>' + esc(s[2]) + '</p><a href="' + wa('Vim pelo site e tenho interesse em ' + s[1] + '.') + '" target="_blank" rel="noopener">Quero saber mais →</a></div>').join('');
+document.getElementById('pfList').innerHTML = PORTFOLIO.map(p => '<article class="pj reveal"><div class="mock" style="background:linear-gradient(135deg,' + p[5] + ',' + p[6] + ')"><div class="bar"><i></i><i></i><i></i><span>' + esc(p[4] ? p[4].replace('https://', '') : 'automação com IA') + '</span></div><div class="t">' + esc(p[0]) + '</div><div class="s">' + esc(p[1]) + '</div></div><div class="bd"><div class="tags">' + p[3].map(t => '<span>' + esc(t) + '</span>').join('') + '</div><p>' + esc(p[2]) + '</p>' + (p[4] ? '<a href="' + esc(p[4]) + '" target="_blank" rel="noopener">Ver o site →</a>' : '') + '</div></article>').join('');
+document.getElementById('casesList').innerHTML = CASES.length ? CASES.map(c => '<div class="case"><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p><a class="gold" href="' + esc(c[2]) + '" target="_blank" rel="noopener">Ver case →</a></div>').join('') : '';
+document.getElementById('ano').textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
+<script>
+(function () {
+  // Edite aqui: número (com 55 + DDD) e horários disponíveis para reunião
+  var WHATSAPP = "5562900000000";
+  var HORARIOS = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00", "19:00"];
+
+  var hora = document.getElementById("bc-hora");
+  HORARIOS.forEach(function (h) { var o = document.createElement("option"); o.value = h; o.textContent = h; hora.appendChild(o); });
+
+  var data = document.getElementById("bc-data");
+  var hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+  data.min = hoje.toISOString().slice(0, 10);
+  
+
+  document.getElementById("bc-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, v = function (n) { return (f.elements[n].value || "").trim(); };
+    if (!v("nome") || !v("assunto") || !v("data") || !v("hora")) { document.getElementById("bc-erro").style.display = "block"; return; }
+    document.getElementById("bc-erro").style.display = "none";
+    var p = v("data").split("-"), dataBR = p[2] + "/" + p[1] + "/" + p[0];
+    var msg = "Olá! Gostaria de agendar uma reunião com a Business Corporation BR.\n\n" +
+      "Nome: " + v("nome") + "\nAssunto: " + v("assunto") + "\nData: " + dataBR + "\nHorário: " + v("hora") +
+      (v("obs") ? "\nObservações: " + v("obs") : "");
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

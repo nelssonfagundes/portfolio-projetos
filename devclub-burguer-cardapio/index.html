@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevClub Burguer: a hamburgueria dos devs. Cardápio, combos, cupons e carrinho.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    <title>DevClub Burguer</title>
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <header class="topbar">
+        <a href="#inicio" class="logo">
+            <span class="logo-mark">{ }</span>
+            <span>DevClub<b>Burguer</b></span>
+        </a>
+        <nav class="topnav">
+            <a href="#inicio">Início</a>
+            <a href="#cardapio">Cardápio</a>
+            <a href="#cupons">Cupons</a>
+        </nav>
+        <button class="cart-btn" data-open-cart aria-label="Abrir carrinho">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+            <span class="cart-label">Carrinho</span>
+            <span class="cart-count" data-cart-count>0</span>
+        </button>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="inicio">
+            <div class="hero-text">
+                <span class="code-tag">&lt;fome status="200" /&gt;</span>
+                <h1>Código limpo.<br><em>Hambúrguer suculento.</em></h1>
+                <p>Blends artesanais, opções veganas e combos pensados para quem passa o dia codando. Use o cupom <strong>DEV10</strong> no primeiro pedido.</p>
+                <div class="hero-actions">
+                    <a href="#cardapio" class="btn btn-primary">Ver cardápio</a>
+                    <a href="#cupons" class="btn btn-ghost">Pegar cupom</a>
+                </div>
+                <ul class="hero-stats">
+                    <li><strong>4.9</strong><span>avaliação média</span></li>
+                    <li><strong>25 min</strong><span>tempo de entrega</span></li>
+                    <li><strong>100%</strong><span>blend artesanal</span></li>
+                </ul>
+            </div>
+            <div class="hero-visual">
+                <div class="ring"></div>
+                <img src="./img/hero.jpg" alt="Hambúrguer Monstruoso">
+                <div class="float-card float-a">
+                    <span class="dot"></span> Saindo do forno
+                </div>
+                <div class="float-card float-b">
+                    <small>Monstruoso</small>
+                    <strong>R$ 50,00</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destaques -->
+        <section class="section" id="destaques">
+            <div class="section-head">
+                <span class="code-tag">// destaques</span>
+                <h2>Os queridinhos da casa</h2>
+            </div>
+            <div class="highlights" data-highlights></div>
+        </section>
+
+        <!-- Como funciona -->
+        <section class="section steps">
+            <div class="step"><span>01</span><h3>Escolha</h3><p>Monte seu pedido com hambúrgueres, acompanhamentos e bebidas.</p></div>
+            <div class="step"><span>02</span><h3>Aplique o cupom</h3><p>Digite o código no carrinho e o desconto entra na hora.</p></div>
+            <div class="step"><span>03</span><h3>Receba</h3><p>Seu pedido chega quentinho em cerca de 25 minutos.</p></div>
+        </section>
+
+        <!-- Cardápio -->
+        <section class="section" id="cardapio">
+            <div class="section-head">
+                <span class="code-tag">// cardápio</span>
+                <h2>Escolha o seu</h2>
+            </div>
+            <div class="menu-tools">
+                <div class="chips" data-chips>
+                    <button class="chip active" data-category="all">Todos</button>
+                    <button class="chip" data-category="burger">Clássicos</button>
+                    <button class="chip" data-category="vegan">Veganos</button>
+                    <button class="chip" data-category="combo">Combos</button>
+                    <button class="chip" data-category="side">Acompanhamentos</button>
+                    <button class="chip" data-category="drink">Bebidas</button>
+                    <button class="chip" data-category="dessert">Sobremesas</button>
+                </div>
+                <label class="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input type="search" placeholder="Buscar no cardápio" data-search>
+                </label>
+            </div>
+            <ul class="products" data-products></ul>
+            <p class="empty" data-empty hidden>Nenhum item encontrado.</p>
+        </section>
+
+        <!-- Avaliações -->
+        <section class="section" id="avaliacoes">
+            <div class="section-head">
+                <span class="code-tag">// reviews</span>
+                <h2>Quem provou, aprovou</h2>
+            </div>
+            <div class="reviews" data-reviews></div>
+        </section>
+
+        <!-- Cupons -->
+        <section class="section" id="cupons">
+            <div class="section-head">
+                <span class="code-tag">// cupons</span>
+                <h2>Descontos para devs</h2>
+            </div>
+            <div class="coupons" data-coupons></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="logo">
+            <span class="logo-mark">{ }</span>
+            <span>DevClub<b>Burguer</b></span>
+        </div>
+        <p>Projeto de estudo · HTML, CSS e JavaScript puro</p>
+    </footer>
+
+    <!-- Navegação inferior (celular) -->
+    <nav class="bottomnav">
+        <a href="#inicio" data-nav="inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Início</a>
+        <a href="#cardapio" data-nav="cardapio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Cardápio</a>
+        <a href="#cupons" data-nav="cupons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 0 0-4V5H3z"/><path d="M14 5v12" stroke-dasharray="2 2"/></svg>Cupons</a>
+        <button data-open-cart>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+            Carrinho<span class="cart-count" data-cart-count>0</span></button>
+    </nav>
+
+    <!-- Carrinho lateral -->
+    <div class="overlay" data-overlay></div>
+    <aside class="drawer" data-drawer aria-label="Carrinho">
+        <div class="drawer-head">
+            <h2>Seu pedido</h2>
+            <button class="icon-btn" data-close-cart aria-label="Fechar">&times;</button>
+        </div>
+        <ul class="cart-items" data-cart-items></ul>
+        <div class="cart-empty" data-cart-empty>
+            <p>Seu carrinho está vazio.</p>
+            <a href="#cardapio" class="btn btn-primary" data-close-cart>Ver cardápio</a>
+        </div>
+        <div class="drawer-foot" data-cart-foot>
+            <form class="coupon-form" data-coupon-form>
+                <input type="text" placeholder="Código do cupom" data-coupon-input autocomplete="off">
+                <button class="btn btn-ghost" type="submit">Aplicar</button>
+            </form>
+            <p class="coupon-msg" data-coupon-msg></p>
+            <div class="totals">
+                <p><span>Subtotal</span><span data-subtotal>R$ 0,00</span></p>
+                <p class="discount-line"><span data-discount-label>Desconto</span><span data-discount>- R$ 0,00</span></p>
+                <p class="grand"><span>Total</span><span data-total>R$ 0,00</span></p>
+            </div>
+            <button class="btn btn-primary btn-block" data-checkout>Finalizar pedido</button>
+        </div>
+    </aside>
+
+    <!-- Modal de pedido confirmado -->
+    <div class="modal" data-modal hidden>
+        <div class="modal-box">
+            <div class="check">✓</div>
+            <h2>Pedido confirmado!</h2>
+            <p data-modal-text></p>
+            <button class="btn btn-primary btn-block" data-close-modal>Fechar</button>
+        </div>
+    </div>
+
+    <div class="toast" data-toast></div>
+
+    <script src="products.js"></script>
+    <script src="scripts.js"></script>
+</body>
+
+</html>

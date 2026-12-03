@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu time de agentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EEEB; --surface:#FFFFFF; --surface-2:#F4F7F5; --ink:#17232A; --muted:#5B6A70; --line:#D3DBD7;
+  --c-coord:#17232A; --c-zap:#16835A; --c-copy:#6A47C9; --c-page:#1F5FBF; --c-ads:#B87708;
+  --accent:var(--c-coord); --radius-l:22px; --radius-s:10px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101719; --surface:#18222A; --surface-2:#1F2B33; --ink:#E6EEEA; --muted:#97A7A4; --line:#2C3A42;
+    --c-coord:#E6EEEA; --c-zap:#3FBF8A; --c-copy:#A68BF2; --c-page:#6FA3F2; --c-ads:#E7B043;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101719; --surface:#18222A; --surface-2:#1F2B33; --ink:#E6EEEA; --muted:#97A7A4; --line:#2C3A42;
+  --c-coord:#E6EEEA; --c-zap:#3FBF8A; --c-copy:#A68BF2; --c-page:#6FA3F2; --c-ads:#E7B043;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 clamp(30px,7vw,44px)/1.02 "Bricolage Grotesque",Figtree,system-ui,sans-serif;letter-spacing:-.02em;margin:8px 0 6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.biz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:14px 16px;margin-bottom:18px}
+.biz summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.biz summary::-webkit-details-marker{display:none}
+.biz summary span{color:var(--muted);font-weight:400;font-size:14px}
+.biz textarea{width:100%;min-height:120px;margin-top:12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface-2);padding:10px 12px;resize:vertical}
+.biz .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+
+.team{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.team::-webkit-scrollbar{display:none}
+.member{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;text-align:left}
+.member .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px "Bricolage Grotesque",sans-serif;color:var(--surface);background:var(--c)}
+.member b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.member small{display:block;color:var(--muted);font-size:12.5px;line-height:1.2}
+.member[aria-selected="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);overflow:hidden}
+.phead{padding:16px 18px 12px;border-bottom:1px solid var(--line);border-left:6px solid var(--accent)}
+.phead h2{font:700 22px/1.15 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.phead p{margin:0;color:var(--muted);font-size:14.5px}
+.note{margin-top:10px;font-size:13.5px;background:var(--surface-2);border-radius:var(--radius-s);padding:8px 10px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:14px}
+.chip:hover{border-color:var(--accent)}
+
+.log{padding:14px 18px;display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:62vh;overflow-y:auto}
+.empty{color:var(--muted);font-size:15px;margin:auto 0}
+.msg{max-width:92%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--surface);border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg.ai h3,.msg.ai h4{font:700 17px/1.25 "Bricolage Grotesque",sans-serif;margin:12px 0 4px}
+.msg.ai p{margin:6px 0}
+.msg.ai ul,.msg.ai ol{margin:6px 0;padding-left:20px}
+.msg.ai pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:13px;white-space:pre}
+.msg.err{align-self:stretch;background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 10px;font-size:13.5px}
+.preview{width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:8px}
+
+.task{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;margin-top:8px}
+.task b{font-size:13px;color:var(--c)}
+.task p{margin:4px 0 8px}
+
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.composer textarea{flex:1;min-height:48px;max-height:180px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px 14px;resize:none}
+.send{border:0;border-radius:14px;background:var(--accent);color:var(--surface);font-weight:600;padding:0 18px}
+.send:disabled{opacity:.5;cursor:default}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px}
+.off{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:16px 18px;margin-top:14px;color:var(--muted);display:none}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Meu time de agentes</h1>
+  <p class="lead">Uma coordenadora que divide o trabalho e quatro especialistas: atendimento no WhatsApp, conteúdo, páginas de vendas e tráfego pago.</p>
+
+  <details class="biz" id="biz">
+    <summary>Sobre o seu negócio <span id="bizState">Preencha uma vez</span></summary>
+    <textarea id="bizText" placeholder="O que você vende, para quem, preço, diferenciais, tom de voz, links importantes. Ex.: Vendo cursos online de inteligência emocional para mulheres de 30 a 50 anos, R$ 297, tom acolhedor e direto..."></textarea>
+    <div class="row"><span>Todos os agentes usam este texto.</span><button class="link" id="bizSave">Salvar</button></div>
+  </details>
+
+  <div class="team" role="tablist" id="team"></div>
+
+  <section class="panel" id="panel">
+    <div class="phead"><h2 id="pTitle"></h2><p id="pDesc"></p><div class="note" id="pNote" hidden></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="Escreva o pedido..."></textarea>
+      <button class="send" id="send">Enviar</button>
+    </div>
+  </section>
+  <div class="foot"><span id="status"></span><button class="link" id="clear">Limpar conversa</button></div>
+  <div class="off" id="off">Os agentes funcionam quando você abre esta página no Claude. Aqui fora eles ficam desligados.</div>
+</div>
+
+<script>
+const AGENTS = [
+  {id:"coord", name:"Coordenadora", role:"Divide o trabalho", letter:"C", color:"--c-coord",
+   desc:"Conte o objetivo e ela monta o plano, dizendo qual agente faz cada parte.",
+   chips:["Quero lançar meu curso em 30 dias","Preciso de mais clientes este mês","Montar meu funil de vendas do zero"],
+   prompt:"Você é a coordenadora de um time de agentes de IA de um pequeno negócio brasileiro. Os especialistas são: zap (atendimento e vendas no WhatsApp), copy (conteúdo, posts, roteiros, e-mails), page (páginas de vendas e sites), ads (planejamento de tráfego pago)."},
+  {id:"zap", name:"Atendimento", role:"WhatsApp", letter:"W", color:"--c-zap",
+   desc:"Cole a mensagem de um cliente e receba a resposta pronta para enviar. Também cria roteiros de atendimento.",
+   note:"Aqui ele redige as respostas. Para responder sozinho no WhatsApp, 24 horas, é preciso conectar a API oficial do WhatsApp a um servidor — essa é a parte que exige configuração técnica.",
+   chips:["Cliente perguntou: \"quanto custa?\"","Cliente disse que vai pensar","Criar roteiro completo de atendimento","Respostas para as 10 dúvidas mais comuns"],
+   prompt:"Você é o agente de atendimento e vendas no WhatsApp. Escreva como uma pessoa real no WhatsApp: mensagens curtas, calorosas, sem textão, no máximo um emoji por mensagem, sempre terminando com uma pergunta que leve a conversa adiante. Conduza para a venda sem pressionar e sem prometer o que o negócio não oferece. Quando o pedido for uma resposta a cliente, entregue só o texto pronto para copiar (pode separar em 2 ou 3 balões). Quando for roteiro, organize por etapas: saudação, descoberta, oferta, objeções, fechamento, pós-venda."},
+  {id:"copy", name:"Conteúdo", role:"Posts e copy", letter:"P", color:"--c-copy",
+   desc:"Posts, legendas, roteiros de reels, e-mails, anúncios e calendário de conteúdo.",
+   chips:["5 roteiros de reels para esta semana","Calendário de posts de 30 dias","Sequência de 5 e-mails de vendas","Legenda para um post de depoimento"],
+   prompt:"Você é o agente de conteúdo e copywriting. Escreva em português do Brasil natural, com ganchos fortes nas primeiras palavras, frases curtas e chamada para ação clara. Evite promessas exageradas e clichês de marketing. Em roteiros de reels, indique gancho, desenvolvimento, CTA e o que aparece na tela."},
+  {id:"page", name:"Páginas", role:"Sites e vendas", letter:"S", color:"--c-page",
+   desc:"Escreve e monta páginas de vendas completas. A página aparece aqui mesmo e você pode baixar o arquivo.",
+   chips:["Página de vendas do meu produto principal","Página de captura para lista de espera","Página de obrigado com oferta extra"],
+   prompt:"Você é o agente de páginas de vendas. Primeiro escreva em 2 ou 3 linhas a estrutura que escolheu. Depois entregue a página completa num único bloco ```html: um documento HTML autossuficiente, CSS embutido, sem JavaScript, sem imagens externas, responsivo para celular, com seções de headline, problema, solução, benefícios, prova social (com marcadores [depoimento real aqui] em vez de depoimentos inventados), oferta, garantia, perguntas frequentes e botão de compra com href=\"#\". Use uma paleta e tipografia de sistema que combinem com o negócio."},
+  {id:"ads", name:"Tráfego", role:"Anúncios pagos", letter:"T", color:"--c-ads",
+   desc:"Planeja campanhas no Meta Ads e Google: público, orçamento, criativos e o que medir.",
+   chips:["Plano de campanha com R$ 30 por dia","Públicos para testar no Instagram","3 ideias de criativo e seus textos","Como ler os resultados da primeira semana"],
+   prompt:"Você é o agente de tráfego pago (Meta Ads e Google Ads). Dê planos práticos para quem tem orçamento pequeno: objetivo da campanha, estrutura (campanha, conjuntos, anúncios), públicos, divisão de orçamento, criativos com texto, métricas a acompanhar e quando pausar ou escalar. Seja honesto sobre incertezas: resultados variam e números são estimativas, nunca garantias. Você planeja; quem sobe as campanhas é a pessoa no Gerenciador de Anúncios."}
+];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let current = store.get("agente-atual", "coord");
+let histories = store.get("historicos", {});
+let sample = null, busy = false, ctl = null;
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function inline(s){ return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>").replace(/`([^`]+)`/g,"<code>$1</code>"); }
+function md(src){
+  const parts = src.split(/```(\w*)\n?([\s\S]*?)(?:```|$)/g);
+  let out = "";
+  for(let i=0;i<parts.length;i+=3){
+    out += mdText(parts[i]||"");
+    if(parts[i+2] !== undefined) out += "<pre>"+esc(parts[i+2])+"</pre>";
+  }
+  return out;
+}
+function mdText(t){
+  const lines = esc(t).split("\n"); let html="", list=null;
+  const close = () => { if(list){ html += "</"+list+">"; list=null; } };
+  for(const l of lines){
+    let m;
+    if(m = l.match(/^#{1,3}\s+(.*)/)){ close(); html += "<h3>"+inline(m[1])+"</h3>"; }
+    else if(m = l.match(/^\s*[-•*]\s+(.*)/)){ if(list!=="ul"){ close(); html+="<ul>"; list="ul"; } html += "<li>"+inline(m[1])+"</li>"; }
+    else if(m = l.match(/^\s*\d+[.)]\s+(.*)/)){ if(list!=="ol"){ close(); html+="<ol>"; list="ol"; } html += "<li>"+inline(m[1])+"</li>"; }
+    else if(l.trim()===""){ close(); }
+    else { close(); html += "<p>"+inline(l)+"</p>"; }
+  }
+  close(); return html;
+}
+function extractHtml(t){ const m = t.match(/```html\s*([\s\S]*?)```/i); return m ? m[1].trim() : null; }
+
+function renderTeam(){
+  const team = $("team"); team.innerHTML = "";
+  for(const a of AGENTS){
+    const b = document.createElement("button");
+    b.className = "member"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", a.id===current);
+    b.style.setProperty("--c", "var("+a.color+")");
+    b.innerHTML = '<span class="dot">'+a.letter+'</span><span><b></b><small></small></span>';
+    b.querySelector("b").textContent = a.name; b.querySelector("small").textContent = a.role;
+    b.onclick = () => select(a.id);
+    team.appendChild(b);
+  }
+}
+function agent(){ return AGENTS.find(a => a.id===current); }
+function select(id, prefill){
+  current = id; store.set("agente-atual", id);
+  const a = agent();
+  document.documentElement.style.setProperty("--accent", "var("+a.color+")");
+  $("pTitle").textContent = a.name; $("pDesc").textContent = a.desc;
+  $("pNote").hidden = !a.note; $("pNote").textContent = a.note || "";
+  const chips = $("chips"); chips.innerHTML = "";
+  for(const c of a.chips){ const b=document.createElement("button"); b.className="chip"; b.textContent=c; b.onclick=()=>{ $("input").value=c; $("input").focus(); }; chips.appendChild(b); }
+  renderTeam(); renderLog();
+  if(prefill){ $("input").value = prefill; $("input").focus(); }
+}
+
+function renderLog(){
+  const log = $("log"); log.innerHTML = "";
+  const h = histories[current] || [];
+  if(!h.length){ const p=document.createElement("p"); p.className="empty"; p.textContent="Escolha uma sugestão acima ou escreva seu pedido."; log.appendChild(p); }
+  h.forEach(m => log.appendChild(bubble(m)));
+  log.scrollTop = log.scrollHeight;
+}
+function bubble(m){
+  const d = document.createElement("div");
+  if(m.role==="user"){ d.className="msg me"; d.textContent=m.content; return d; }
+  d.className = "msg ai";
+  if(m.plan){ renderPlan(d, m.plan); return d; }
+  d.innerHTML = md(m.content);
+  addTools(d, m.content);
+  return d;
+}
+function addTools(d, text){
+  const tools = document.createElement("div"); tools.className="tools";
+  const copy = document.createElement("button"); copy.textContent="Copiar";
+  copy.onclick = async () => { try{ await navigator.clipboard.writeText(text.replace(/```\w*\n?|```/g,"")); copy.textContent="Copiado"; }catch(e){ copy.textContent="Selecione e copie"; } };
+  tools.appendChild(copy);
+  const html = current==="page" ? extractHtml(text) : null;
+  if(html){
+    const frame = document.createElement("iframe"); frame.className="preview"; frame.setAttribute("sandbox",""); frame.title="Prévia da página"; frame.srcdoc = html;
+    d.appendChild(frame);
+    const dl = document.createElement("button"); dl.textContent="Baixar página";
+    dl.onclick = async () => {
+      try{ const downloads = await claude.use("downloads"); if(!downloads) throw 0;
+        await downloads.save({filename:"pagina-de-vendas.html", data:html}); dl.textContent="Baixada"; }
+      catch(e){ dl.textContent="Use Copiar e cole num arquivo .html"; }
+    };
+    tools.appendChild(dl);
+  }
+  d.appendChild(tools);
+}
+function renderPlan(d, plan){
+  const p = document.createElement("p"); p.textContent = plan.resumo || "Plano pronto:"; d.appendChild(p);
+  for(const t of (plan.tarefas||[])){
+    const a = AGENTS.find(x => x.id===t.agente) || AGENTS[2];
+    const box = document.createElement("div"); box.className="task"; box.style.setProperty("--c","var("+a.color+")");
+    box.innerHTML = "<b></b><p></p>"; box.querySelector("b").textContent = a.name; box.querySelector("p").textContent = t.tarefa;
+    const go = document.createElement("button"); go.className="chip"; go.textContent = "Enviar para "+a.name;
+    go.onclick = () => select(a.id, t.tarefa);
+    box.appendChild(go); d.appendChild(box);
+  }
+}
+
+function bizContext(){
+  const b = store.get("negocio","").trim();
+  return b ? "Contexto do negócio (use sempre):\n"+b : "O negócio ainda não foi descrito; se faltar informação essencial, faça no máximo 2 perguntas objetivas no fim da resposta.";
+}
+function buildPrompt(a, h, text){
+  const recent = h.slice(-10).map(m => (m.role==="user"?"Pedido":"Sua resposta anterior")+": "+(m.plan?JSON.stringify(m.plan):m.content)).join("\n\n");
+  return a.prompt + "\n\n" + bizContext() + "\n\nResponda sempre em português do Brasil." +
+    (recent ? "\n\nConversa até aqui:\n"+recent : "") + "\n\nNovo pedido:\n" + text;
+}
+
+async function send(){
+  const text = $("input").value.trim();
+  if(!text || busy) return;
+  if(!sample){ status("Os agentes só funcionam com a página aberta no Claude."); return; }
+  const a = agent(); const id = a.id;
+  const h = histories[id] = histories[id] || [];
+  const prompt = buildPrompt(a, h, text);
+  h.push({role:"user", content:text}); $("input").value = ""; renderLog();
+  busy = true; $("send").textContent = "Parar"; status("Pensando...");
+  const live = document.createElement("div"); live.className="msg ai"; live.textContent="Pensando..."; $("log").appendChild(live); $("log").scrollTop = $("log").scrollHeight;
+  ctl = new AbortController();
+  try{
+    if(id==="coord"){
+      const plan = await sample.json(prompt + '\n\nResponda APENAS com JSON: {"resumo": "1 ou 2 frases sobre a estratégia", "tarefas": [{"agente": "zap|copy|page|ads", "tarefa": "pedido completo e específico, pronto para enviar ao agente"}]}. Entre 3 e 7 tarefas, na ordem em que devem ser feitas.', {signal:ctl.signal, cache:false});
+      h.push({role:"assistant", content:"", plan});
+    } else {
+      const {text: out} = await sample(prompt, {signal:ctl.signal, cache:false, modelTier: id==="page" ? "complex" : "default",
+        onText: ({text}) => { live.innerHTML = md(text); $("log").scrollTop = $("log").scrollHeight; }});
+      h.push({role:"assistant", content:out});
+    }
+    status("");
+  }catch(e){
+    if(e && e.text){ h.push({role:"assistant", content:e.text}); }
+    status(errMsg(e && e.code));
+  }finally{
+    busy = false; ctl = null; $("send").textContent = "Enviar";
+    store.set("historicos", histories); if(current===id) renderLog();
+  }
+}
+function errMsg(code){
+  return ({not_granted:"Para usar os agentes, permita que a página use o Claude.",
+    rate_limited:"Muitos pedidos seguidos. Espere um minuto e envie de novo.",
+    aborted:"Parado."})[code] || "A resposta não chegou. Envie o pedido de novo.";
+}
+function status(t){ $("status").textContent = t; }
+
+$("send").onclick = () => busy ? ctl && ctl.abort() : send();
+$("input").addEventListener("keydown", e => { if(e.key==="Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches){ e.preventDefault(); send(); } });
+$("input").addEventListener("input", e => { e.target.style.height="auto"; e.target.style.height=Math.min(e.target.scrollHeight,180)+"px"; });
+$("clear").onclick = () => { histories[current] = []; store.set("historicos", histories); renderLog(); status("Conversa limpa."); };
+$("bizText").value = store.get("negocio","");
+function bizLabel(){ $("bizState").textContent = $("bizText").value.trim() ? "Salvo" : "Preencha uma vez"; }
+if(!$("bizText").value.trim()) $("biz").open = true;
+bizLabel();
+$("bizSave").onclick = () => { store.set("negocio", $("bizText").value); bizLabel(); $("biz").open = false; status("Negócio salvo. Todos os agentes vão usar."); };
+
+select(current);
+if(window.claude && claude.use){
+  claude.use("sample").then(s => { sample = s; if(!s) $("off").style.display="block"; }).catch(() => { $("off").style.display="block"; });
+} else { $("off").style.display="block"; }
+</script>
+</body>
+</html>
